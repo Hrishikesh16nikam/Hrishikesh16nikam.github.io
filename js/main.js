@@ -63,3 +63,21 @@
   close.addEventListener('click',()=>hide(true));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)hide(true)});
 })();
+
+// Mobile menu: the nav folds into a button on small screens
+(() => {
+  const header = document.querySelector('.site-header');
+  const button = document.getElementById('menu-toggle');
+  if (!header || !button) return;
+  const setOpen = (open) => {
+    header.classList.toggle('menu-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? 'Close' : 'Menu';
+  };
+  button.addEventListener('click', () => setOpen(!header.classList.contains('menu-open')));
+  document.querySelectorAll('#site-nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('menu-open')) { setOpen(false); button.focus(); }
+  });
+  window.matchMedia('(min-width: 651px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+})();
