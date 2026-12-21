@@ -1993,7 +1993,7 @@ img {
 
   .journey-card {
     display: grid;
-    grid-row: span 8;
+    grid-row: span 9;
     grid-template-rows: subgrid;
     row-gap: 0;
   }
@@ -2064,4 +2064,11 @@ img {
   .site-header.menu-open nav a:last-child {
     border-bottom: 0;
   }
+}
+
+.journey-role {
+  margin: -2px 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
 }
